@@ -1,0 +1,7 @@
+pauseOnLostFocus:false
+renderDistance:16
+fullscreen:false
+onboardAccessibility:false
+tutorialStep:none
+skipMultiplayerWarning:true
+narrator:0

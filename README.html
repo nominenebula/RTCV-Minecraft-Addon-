@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corruption Studio 2.0 - Read Me</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1d2330;--muted:#5b6475;--accent:#3a7d44;--line:#dfe3ea;--code:#eef1f5;--ok:#e8f5ea;--warn:#fff4e0;}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1c2027;--text:#e7eaf0;--muted:#9aa4b5;--accent:#6fcf7f;--line:#2c323d;--code:#262b34;--ok:#1b2b1f;--warn:#33291a;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px 18px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-bottom:22px}
+h1{font-size:2.2rem;margin:.2em 0 .3em}
+h2{font-size:1.55rem;margin:0 0 .6em;padding-top:.2em;border-bottom:2px solid var(--accent);padding-bottom:.3em}
+h3{font-size:1.15rem;margin:1.6em 0 .4em;color:var(--accent)}
+p,li{margin:.5em 0}
+ol,ul{padding-left:1.5em}
+li>ol,li>ul{margin:.3em 0}
+a{color:var(--accent)}
+code{background:var(--code);padding:.12em .4em;border-radius:5px;font-family:Consolas,"Cascadia Mono",monospace;font-size:.9em}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.4}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+blockquote{margin:1em 0;padding:.6em 1.1em;border-left:5px solid var(--accent);background:var(--ok);border-radius:0 10px 10px 0}
+blockquote p{margin:.4em 0}
+hr{display:none}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 26px;margin-bottom:22px}
+.toc .toctitle{font-weight:700;margin-bottom:6px}
+.toc ul{list-style:none;padding-left:0;margin:0;columns:2;column-gap:28px}
+.toc ul ul{display:none}
+.toc li{margin:.25em 0;break-inside:avoid}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media (max-width:640px){.toc ul{columns:1}.card{padding:18px}}
+.top{font-size:.85rem;float:right}
+</style></head>
+<body><div class="wrap">
+<div class="card" id="top"><h1>Corruption Studio 2.0</h1>
+<p><strong>Make glitched Minecraft worlds with RTC, automatically, then browse, compare and play them.</strong></p>
+<p><em>Made by Claude Opus 5.5 and Claude Fable 5.2 (Anthropic).</em></p>
+<p>Corruption Studio does the repetitive part of the RTC Java Corruptor method for you. Over and over, it:</p>
+<ol>
+<li>Presses RTC's <strong>Blast</strong> button, which corrupts Minecraft's game files.</li>
+<li>Starts Minecraft with that corrupted game in a fresh copy of your world, and checks it really is the corrupted one.</li>
+<li>Waits for the terrain to appear and <strong>takes pictures</strong>.</li>
+<li>Closes the game so the world is saved.</li>
+<li><strong>Keeps</strong> the run if it worked, or throws it away and tries again.</li>
+</ol>
+<p>You end up with a gallery of corrupted worlds you can look through, compare with the normal game, play, and send to your normal Minecraft.</p>
+<p><strong>Everything used here is free.</strong></p>
+<blockquote><p><strong>New in version 2:</strong> a new window with a gallery, a full-screen viewer and side-by-side comparison; pictures taken in the background (no more pause-menu pictures); runs take about 1 MB instead of 40 MB; Stop always works and no game is ever left running; a watchdog; and one Start file.</p></blockquote></div>
+<nav class="toc"><div class="toctitle">Jump to a part</div>
+<ul>
+<li><a href="#before-you-start">Before you start</a></li>
+<li><a href="#part-1-install-python-5-minutes">Part 1: Install Python (5 minutes)</a></li>
+<li><a href="#part-2-install-rtc-with-filestub-and-the-java-corruptor-15-minutes">Part 2: Install RTC with FileStub and the Java Corruptor (15 minutes)</a></li>
+<li><a href="#part-3-start-corruption-studio-5-minutes">Part 3: Start Corruption Studio (5 minutes)</a></li>
+<li><a href="#part-4-setup-one-time-about-20-minutes">Part 4: Setup (one time, about 20 minutes)</a></li>
+<li><a href="#part-5-run">Part 5: Run</a></li>
+<li><a href="#part-6-your-runs-the-gallery">Part 6: Your runs (the gallery)</a></li>
+<li><a href="#part-7-settings-explained">Part 7: Settings explained</a></li>
+<li><a href="#part-8-troubleshooting">Part 8: Troubleshooting</a></li>
+<li><a href="#part-9-safety-stop-the-watchdog-and-emergency-stop">Part 9: Safety: Stop, the watchdog and Emergency Stop</a></li>
+<li><a href="#part-10-uninstall">Part 10: Uninstall</a></li>
+<li><a href="#part-11-where-everything-lives">Part 11: Where everything lives</a></li>
+<li><a href="#part-12-good-to-know">Part 12: Good to know</a></li>
+<li><a href="#what-s-new-in-2-0">What's new in 2.0</a></li>
+<li><a href="#credits">Credits</a></li>
+</ul></nav>
+<div class="card" id="before-you-start"><a class="top" href="#top">back to top</a><h2>Before you start</h2>
+<p><strong>What you need</strong></p>
+<ul>
+<li>A <strong>Windows 10 or 11</strong> PC.</li>
+<li><strong>Minecraft: Java Edition</strong> owned on your account. Corruption Studio uses the game's files; it does not include or replace the game.</li>
+<li>An internet connection for the first-time downloads.</li>
+<li>About <strong>1.5 GB</strong> of free disk space to start, plus about <strong>15 MB for each run you keep</strong> (the world and its pictures).</li>
+<li>About <strong>45 minutes</strong> the first time, most of it waiting for downloads.</li>
+</ul>
+<p><strong>What is in this folder</strong></p>
+<table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>Start Corruption Studio.bat</code></td><td><strong>Double-click this to start.</strong> The first time, it installs what the app needs</td></tr>
+<tr><td><code>README.html</code> / <code>README.md</code></td><td>These instructions (the same text, two formats)</td></tr>
+<tr><td><code>EMERGENCY_STOP.pyw</code></td><td>The big red safety button (Part 9)</td></tr>
+<tr><td><code>EMERGENCY_STOP_NOW.bat</code></td><td>The same, instantly, with no window and no questions</td></tr>
+<tr><td><code>Uninstall_Corruption_Studio.pyw</code></td><td>Removes Corruption Studio with a clickable window (Part 10)</td></tr>
+<tr><td><code>Clean_Up_Old_Version.pyw</code></td><td>Removes the very old scripts from before Corruption Studio</td></tr>
+<tr><td><code>corruption_studio.py</code>, <code>cs_*.py</code>, <code>studio\</code></td><td>The app itself. Keep them all together in this folder</td></tr>
+<tr><td><code>requirements.txt</code></td><td>The list of Python add-ons the Start file installs</td></tr>
+<tr><td><code>tests\</code>, <code>tools\</code></td><td>For developers: the automated tests and the README builder</td></tr>
+</tbody></table>
+<p><strong>Safe to know:</strong> Corruption Studio never touches your normal Minecraft or Prism. It keeps its own private copy of the game in <code>C:\mc_corrupt</code>. The only time it writes anywhere else is when you press <strong>Send world</strong> (Part 6).</p></div>
+<div class="card" id="part-1-install-python-5-minutes"><a class="top" href="#top">back to top</a><h2>Part 1: Install Python (5 minutes)</h2>
+<p>Python is the free program that runs Corruption Studio.</p>
+<ol>
+<li>Go to <strong><a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a></strong> and click the big yellow <strong>Download Python</strong> button.</li>
+<li>Open the file you downloaded.</li>
+<li>On the first installer screen, <strong>tick "Add python.exe to PATH"</strong>. This is the single most important click in the whole guide.</li>
+<li>Click <strong>Install Now</strong>, then <strong>Close</strong>.</li>
+</ol></div>
+<div class="card" id="part-2-install-rtc-with-filestub-and-the-java-corruptor-15-minutes"><a class="top" href="#top">back to top</a><h2>Part 2: Install RTC with FileStub and the Java Corruptor (15 minutes)</h2>
+<p>RTC (the Real-Time Corruptor) is the program that does the corrupting.</p>
+<ol>
+<li>Download the <strong>RTC Launcher</strong> from <strong><a href="https://redscientist.com/rtc">https://redscientist.com/rtc</a></strong>.</li>
+<li>Put it in a folder where it can download files, for example <code>C:\RTC</code>. <strong>Not</strong> in a OneDrive folder.</li>
+<li>Open the RTC Launcher and <strong>install FileStub</strong> from it.</li>
+<li>In the launcher, open the <strong>Package Downloader</strong>, click <strong>PLUGINS</strong>, and download <strong>Java Corruptor</strong>. <em>The downloader sometimes crashes here; just open it and try again.</em></li>
+</ol></div>
+<div class="card" id="part-3-start-corruption-studio-5-minutes"><a class="top" href="#top">back to top</a><h2>Part 3: Start Corruption Studio (5 minutes)</h2>
+<ol>
+<li><strong>Extract the zip first.</strong> Right-click <code>Corruption_Studio.zip</code>, choose <strong>Extract All...</strong>, then <strong>Extract</strong>. Move the folder somewhere simple, for example <code>C:\CorruptionStudio</code>. Avoid OneDrive folders.</li>
+<li>Double-click <strong><code>Start Corruption Studio.bat</code></strong>.</li>
+<li><strong>The first time</strong>, a black window installs the add-ons the app needs (about 100 MB, a few minutes). Then the app opens and the black window closes. From then on it opens straight away.</li>
+</ol>
+<blockquote><p>If Windows shows a blue <strong>"Windows protected your PC"</strong> box, click <strong>More info</strong>, then <strong>Run anyway</strong>. The file is a short list of commands you can read in Notepad.</p></blockquote>
+<p>The app opens on the <strong>Setup</strong> page until everything is ready.</p></div>
+<div class="card" id="part-4-setup-one-time-about-20-minutes"><a class="top" href="#top">back to top</a><h2>Part 4: Setup (one time, about 20 minutes)</h2>
+<p>The <strong>Setup</strong> page lists the steps. Each one turns <strong>green</strong> when it's done, and the bottom of the side bar says <strong>Ready to run</strong> once they all are.</p>
+<h3 id="1-install-the-game">1. Install the game</h3>
+<p>Pick a <strong>Version</strong> (any release from 1.8 on; <code>1.20</code> is a good start, and older versions are explained just below) and click <strong>Install</strong>. It downloads Minecraft into <code>C:\mc_corrupt</code> (5 to 15 minutes the first time) and makes <strong>target.jar</strong>, the copy of the game that RTC corrupts.</p>
+<blockquote><p>If the step ever says <strong>"target.jar is Minecraft 1.21.1, not 1.20: press Reinstall"</strong> (or "target.jar isn't Minecraft 1.8"), the target.jar no longer matches the version the app plays, and every attempt would crash. Press <strong>Reinstall</strong>, then load target.jar into FileStub again (step 3). The app refuses to start until this is fixed.</p></blockquote>
+<p><strong>Older versions (before 1.20).</strong> Minecraft only learned to open a world straight from the launcher in 1.20. For older versions the app opens the world the way you would: the game starts on its title screen, and the app clicks <strong>Singleplayer</strong>, the world, then <strong>Play Selected World</strong>. The clicks are sent to the game's window, so your mouse doesn't move. Each older version runs from its own game folder (<code>C:\mc_corrupt\minecraft\older_versions\&lt;version&gt;</code>), and while it runs, that folder's world list holds only the world being opened, so nothing else can be opened by mistake.</p>
+<ul>
+<li><strong>Leave the game window alone while it loads.</strong> A click of yours could land on the title screen.</li>
+<li><strong>Make the template world with that version</strong> (step 2). An older game can't open a world saved by a newer one, and step 2 says so if you pick one.</li>
+<li>Checked on real 1.8: a full attempt (pictures, turned-around pictures, the F3 proof, saving), then Play corrupted and Play clean. Versions 1.9 to 1.19 use the same title screen, but haven't been tried.</li>
+</ul>
+<h3 id="2-choose-the-template-world">2. Choose the template world</h3>
+<p>Every attempt starts from a fresh copy of this world, so it decides the seed and the terrain. Click <strong>Make a new world...</strong>: Minecraft opens. Click <strong>Singleplayer › Create New World</strong>, give it <strong>any name</strong> (and your favourite seed on the World tab), create it, then press <strong>Esc › Save and Quit to Title</strong> and close the game. The new world is picked for you. You can switch worlds in the list at any time.</p>
+<p><em>Tip: turn <strong>Allow Cheats</strong> on when you create it if you want the camera 180° option (Part 7).</em></p>
+<h3 id="3-set-up-rtc-and-filestub-by-hand">3. Set up RTC and FileStub (by hand)</h3>
+<ol>
+<li>Open <strong>RTC</strong> from the RTC Launcher, then open <strong>FileStub</strong>.</li>
+<li>Click <strong>Open its folder</strong> in the app and drag <strong>target.jar</strong> onto FileStub's <strong>Quick Load</strong> drop zone.</li>
+<li>In RTC, click <strong>Custom Layouts</strong> and choose <strong>Load Java Corruptor</strong>. Pick your engine settings.</li>
+<li><strong>Don't press any corrupt button yourself.</strong> The app does that.</li>
+</ol>
+<p>The step shows whether RTC is running. <strong>Each time you reopen RTC, do this step again</strong>: RTC doesn't remember it.</p>
+<h3 id="4-calibrate-the-blast-button">4. Calibrate the Blast button</h3>
+<p>Put RTC and the app side by side. Click <strong>Calibrate</strong>, read the message, click <strong>OK</strong>, then within 5 seconds rest the mouse on RTC's <strong>Blast Tools › Corrupt</strong> button (not the corrupt button on the far left) and keep it still.</p>
+<p>The app remembers the spot <strong>on RTC's own window</strong>, so you can move RTC afterwards. It refuses to save a spot that isn't on RTC.</p>
+<h3 id="5-test-it-optional-recommended">5. Test it (optional, recommended)</h3>
+<p>Click <strong>Test one blast + launch check</strong>. It presses Blast once and checks that RTC made a new, different jar and that the game would start with it. The game doesn't open. The results appear on the <strong>Log</strong> page.</p></div>
+<div class="card" id="part-5-run"><a class="top" href="#top">back to top</a><h2>Part 5: Run</h2>
+<p>Open the <strong>Run</strong> page, check <strong>Stop after</strong> (for example 5 good runs), and click <strong>Start</strong>. It waits 5 seconds, then works on its own.</p>
+<p>What you see:</p>
+<ul>
+<li><strong>Where the attempt is:</strong> Blast › Launch › Load world › Capture › Save, with the time spent in the current step.</li>
+<li><strong>The numbers:</strong> attempts, good runs, kept for review, thrown away, success rate, time per attempt, and time left to reach your target.</li>
+<li><strong>The latest picture</strong> as it's taken.</li>
+<li><strong>Why attempts failed</strong>, grouped, with a hint when a pattern shows (for example "most attempts crash before the world loads: try a lower intensity in RTC").</li>
+<li><strong>Recent attempts</strong>: click a kept one to open it in the gallery.</li>
+</ul>
+<p><strong>While it runs</strong> you can mostly keep using your PC: pictures are copied from the game's window in the background, and the game no longer pauses or jumps in front. Two things still take the screen briefly:</p>
+<ul>
+<li><strong>RTC is brought to the front for each blast.</strong> If RTC accepts a press without the mouse, the mouse never moves; otherwise the app clicks the Blast button with the mouse.</li>
+<li>If Windows can't copy the game's picture in the background on your PC, the app says so once in the Log and brings the game to the front for its pictures from then on.</li>
+</ul>
+<p><strong>To stop:</strong> click <strong>Stop</strong>, press the Stop hotkey (Part 7), or, while the app is clicking with the mouse, slam the mouse into a screen corner. Stop always works: a run that doesn't finish politely within 15 seconds is ended together with its game.</p>
+<h3 id="how-it-makes-sure-it-ran-the-corrupted-game">How it makes sure it ran the corrupted game</h3>
+<p>Every kept run is proven to have used the corrupted jar, never the clean one. Any check that fails throws the attempt away (twice in a row stops the loop):</p>
+<table><thead><tr><th>When</th><th>What it checks</th></tr></thead><tbody>
+<tr><td>After the blast</td><td>RTC really made a new jar, it differs from the clean game, and it's the Minecraft version the app plays</td></tr>
+<tr><td>Before launching</td><td>The game is told to run that jar, and the clean jar isn't loaded</td></tr>
+<tr><td>In the world</td><td>The running game has the corrupted jar open</td></tr>
+</tbody></table></div>
+<div class="card" id="part-6-your-runs-the-gallery"><a class="top" href="#top">back to top</a><h2>Part 6: Your runs (the gallery)</h2>
+<p>The <strong>Runs</strong> page shows a card for every kept run, with its best picture. <strong>⚠ REVIEW</strong> marks runs that are kept to look at but weren't good runs: the game crashed after reaching the world, or every picture came out black or a loading screen.</p>
+<ul>
+<li><strong>Search</strong> names, notes and codewords; filter <strong>All / Good / For review / ★ Starred</strong>; pick a <strong>session</strong> (by codeword); sort by date, starred, <strong>most files changed</strong>, or <strong>most different from the clean game</strong>.</li>
+<li>Click a run to see its details: give it a <strong>name</strong>, <strong>★ star</strong> it (or press <strong>S</strong>), write <strong>notes</strong>, see <strong>what happened</strong> if it crashed, and <strong>how many game files were corrupted</strong> (click <strong>show list</strong>; <strong>Get readable names</strong> downloads Mojang's list of real names once, about 9 MB).</li>
+<li><strong>Look closer</strong> (or double-click, or Enter) opens the viewer:
+<ul>
+<li><strong>← →</strong> pictures, <strong>↑ ↓</strong> runs, <strong>scroll</strong> to zoom, <strong>drag</strong> to move, <strong>double-click</strong> to zoom in or fit, <strong>F11</strong> full screen, <strong>Esc</strong> to close. Zoomed in, Minecraft's pixels stay sharp.</li>
+<li><strong>Side by side with the clean game</strong> (or <strong>C</strong>) shows the normal game's picture of the same moment next to the run's. For that, take <strong>clean reference pictures</strong> once: <strong>Clean reference...</strong> at the top of the Runs page starts the normal game on your template world for about a minute.</li>
+</ul></li>
+<li><strong>▶ Play corrupted</strong> plays the world in the exact corrupted game that made it. <strong>▶ Play clean</strong> plays the same corrupted world, land and all, in the normal, uncorrupted game.</li>
+<li>Either way, what you do is saved into the run when you close the game (or press Stop), so the next Play carries on from where you left off. The first time, the world as the run made it is kept as well: <strong>Put back the original</strong> under the run's details brings it back.</li>
+<li><strong>Send world...</strong> copies the world into your normal <strong>Minecraft Launcher</strong> saves or any <strong>Prism</strong> instance, under its own name. It warns you if that game runs a different Minecraft version.</li>
+<li><strong>Save jar...</strong> saves the corrupted game jar, for example for Prism (<strong>Edit instance › Version › Replace Minecraft.jar</strong>, same Minecraft version). Then even new terrain generates corrupted.</li>
+<li><strong>Delete</strong> removes runs for good, after asking.</li>
+</ul>
+<p><strong>Shrink old runs:</strong> runs made before version 2 still store the whole corrupted jar (about 42 MB each). The <strong>Shrink old runs</strong> button keeps only the game files the blast changed (about 1 MB). Each jar is deleted only after the small version has rebuilt it and every file inside was checked to be identical. Play corrupted works the same afterwards.</p></div>
+<div class="card" id="part-7-settings-explained"><a class="top" href="#top">back to top</a><h2>Part 7: Settings explained</h2>
+<p>Everything is saved as you change it. Boxes only accept sensible values.</p>
+<table><thead><tr><th>Setting</th><th>What it does</th><th>Suggested</th></tr></thead><tbody>
+<tr><td><strong>Seconds in the world</strong></td><td>How long to stay after the terrain appears. Longer gives more terrain and picture time</td><td>15 to 40</td></tr>
+<tr><td><strong>Stop after / Give up after</strong></td><td>Finish after this many good runs / attempts. 0 means no limit</td><td>5 / 0</td></tr>
+<tr><td><strong>Codeword</strong></td><td>First word of every run name this session, e.g. <code>crow</code> in <code>crow.ash.fern</code>. Blank picks one each Start</td><td>blank</td></tr>
+<tr><td><strong>Notes</strong></td><td>Saved with each kept run, e.g. your RTC engine settings</td><td></td></tr>
+<tr><td><strong>Screenshots per attempt</strong></td><td>Spread across the time in the world. 0 takes none</td><td>3</td></tr>
+<tr><td><strong>Hide the hotbar</strong></td><td>Pictures without hotbar and crosshair</td><td>on</td></tr>
+<tr><td><strong>Proof screenshot</strong></td><td>One extra picture with the F3 screen, showing the run's own version name</td><td>on</td></tr>
+<tr><td><strong>Turn around 180°</strong></td><td>A second set of pictures facing the other way. Needs Allow Cheats in the template world</td><td>off</td></tr>
+<tr><td><strong>Keep the corruption</strong></td><td>Keeps the changed game files (about 1 MB) so the run can be played corrupted</td><td>on</td></tr>
+<tr><td><strong>Keep runs that crash after reaching the world</strong></td><td>Kept for review, never counted as good</td><td>on</td></tr>
+<tr><td><strong>Memory limit</strong></td><td>The most memory the game may use</td><td>2048 MB</td></tr>
+<tr><td><strong>Window width / height</strong></td><td>The game window's size, so also the pictures' size</td><td>1280 x 720</td></tr>
+<tr><td><strong>Render distance</strong></td><td>How far the game draws terrain</td><td>16</td></tr>
+<tr><td><strong>Mute the game</strong></td><td>Silence while it runs</td><td>your choice</td></tr>
+<tr><td><strong>Press without moving the mouse</strong></td><td>Presses RTC's button directly when RTC allows it; otherwise clicks with the mouse</td><td>on</td></tr>
+<tr><td><strong>Watchdog</strong></td><td>Stops a run if the game uses too much memory, disk space runs low, or the game's log runs away</td><td>on</td></tr>
+<tr><td><strong>Hotkeys</strong></td><td>Start and Stop from anywhere in Windows (default <strong>Ctrl+Alt+Shift+S</strong> / <strong>Ctrl+Alt+Shift+P</strong>)</td><td></td></tr>
+<tr><td><strong>Appearance</strong></td><td>Eight themes, accent colour, fonts, opacity, keep on top</td><td>Sunset</td></tr>
+</tbody></table>
+<p><strong>Tuning the corruption itself (in RTC):</strong> if almost every attempt crashes at startup, lower the intensity. If every run survives and the worlds look normal, raise it. The Run page tells you which.</p></div>
+<div class="card" id="part-8-troubleshooting"><a class="top" href="#top">back to top</a><h2>Part 8: Troubleshooting</h2>
+<table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Double-clicking the Start file says Python isn't installed</td><td>Do Part 1 and tick <strong>Add python.exe to PATH</strong></td></tr>
+<tr><td>The Start file says installing the add-ons failed</td><td>Check your internet connection and run it again. If it keeps failing, copy the red text and ask for help</td></tr>
+<tr><td>The app opened the <strong>classic window</strong> with a note about PySide6</td><td>The new window's add-on is missing. Close it and run the Start file again</td></tr>
+<tr><td>Setup step 1 says <strong>target.jar is ... : press Reinstall</strong></td><td>Press <strong>Reinstall</strong>, then drag target.jar into FileStub again</td></tr>
+<tr><td><strong>"RTCV: didn't press Blast because the spot is covered by ..."</strong></td><td>Something covers RTC's Blast button, or RTC isn't open. Make sure RTC is open with nothing over its Blast Tools area</td></tr>
+<tr><td><strong>"RTCV: RTC's window isn't open"</strong></td><td>Open RTC (with the Java Corruptor layout loaded)</td></tr>
+<tr><td><strong>"RTCV: no new .jar appeared"</strong></td><td>Is target.jar loaded in FileStub, and the Java Corruptor layout loaded? Did you calibrate on the <strong>Blast Tools</strong> button?</td></tr>
+<tr><td><strong>"RTCV: the blast left the jar identical"</strong></td><td>RTC changed nothing. Raise the intensity or check the engine settings</td></tr>
+<tr><td>The Log says it <strong>couldn't press Blast without the mouse</strong></td><td>Normal for some RTC versions: it clicks with the mouse instead. You can untick the setting</td></tr>
+<tr><td>The Log says <strong>Windows couldn't copy the game's picture in the background</strong></td><td>Normal on some PCs: the game comes to the front for its pictures instead</td></tr>
+<tr><td>Almost every attempt <strong>crashed while starting</strong></td><td>RTC's corruption is too strong: lower the intensity. The reason is in the Log and on the Run page</td></tr>
+<tr><td><strong>Broke the game's data (Safe Mode)</strong></td><td>The blast broke data built into the game (1.20 offers "Safe Mode" then). Safe Mode can't fix a broken jar, so the app closes the game at once and tries the next blast. Many of these in a row: lower the intensity</td></tr>
+<tr><td>Runs marked <strong>No usable pictures</strong></td><td>The game showed only black or a loading screen. Try more <strong>Seconds in the world</strong> or a lower intensity</td></tr>
+<tr><td><strong>Watchdog</strong> stopped a run</td><td>It says why. The limits are in <strong>Settings › Watchdog</strong></td></tr>
+<tr><td><strong>Play corrupted</strong> is greyed out</td><td>That run's corruption wasn't kept ("Keep the corruption" was off)</td></tr>
+<tr><td><strong>Leftover files</strong> question when the app starts</td><td>Interrupted attempts left temporary copies. Yes deletes them; your runs are never part of it</td></tr>
+<tr><td>Something else</td><td>Copy the end of the <strong>Log</strong> page (<strong>Copy all</strong>), and note what you clicked</td></tr>
+</tbody></table></div>
+<div class="card" id="part-9-safety-stop-the-watchdog-and-emergency-stop"><a class="top" href="#top">back to top</a><h2>Part 9: Safety: Stop, the watchdog and Emergency Stop</h2>
+<p>Inside the app, <strong>Stop</strong> always works, and Windows ends the game whenever the app or its background helper ends, however they end. No Minecraft is left running on its own. The <strong>watchdog</strong> (Settings) stops runaway runs by itself.</p>
+<p>For a separate safety net, double-click <strong><code>EMERGENCY_STOP.pyw</code></strong>: a small window that stays on top with a big red button. Pressing it (or <strong>Ctrl + Alt + Shift + X</strong> anywhere) force-stops the app's Minecraft, Corruption Studio and, if ticked, RTC; deletes the current attempt's temporary files; and deletes abnormally huge files in the app's folders. Its watchdog can press the button for you when memory, disk space or file sizes pass its limits.</p>
+<p><strong><code>EMERGENCY_STOP_NOW.bat</code></strong> does the same instantly, with no window. If your PC is too frozen for anything, press <strong>Ctrl + Shift + Esc</strong> for Task Manager and end <code>javaw.exe</code>.</p></div>
+<div class="card" id="part-10-uninstall"><a class="top" href="#top">back to top</a><h2>Part 10: Uninstall</h2>
+<p>Double-click <strong><code>Uninstall_Corruption_Studio.pyw</code></strong>, tick what to remove, and press <strong>Uninstall selected</strong>. Nothing is deleted before you confirm.</p>
+<table><thead><tr><th>Item</th><th>Default</th><th>What it is</th></tr></thead><tbody>
+<tr><td>Game files and working area</td><td>ticked</td><td><code>C:\mc_corrupt</code>: the private game, settings, thumbnails, clean reference pictures</td></tr>
+<tr><td>Your saved runs</td><td><strong>unticked</strong></td><td><code>Documents\MC_Corruptor_Archive</code>. <strong>This can't be undone</strong></td></tr>
+<tr><td>Program files</td><td>ticked</td><td>This folder's files. Your own files in it are left alone</td></tr>
+<tr><td>Python add-ons</td><td>unticked</td><td>PySide6, minecraft-launcher-lib and pyautogui</td></tr>
+</tbody></table>
+<p>It doesn't remove Python, RTC, Prism or your normal Minecraft.</p></div>
+<div class="card" id="part-11-where-everything-lives"><a class="top" href="#top">back to top</a><h2>Part 11: Where everything lives</h2>
+<pre><code>C:\mc_corrupt\                       the app&#x27;s private working area
+    minecraft\                       its own copy of the game
+        older_versions\1.8\          game folder of each version before 1.20 (its own options)
+    filestub\target.jar              the jar you load into FileStub
+    settings.json                    your settings
+    thumbs\  reference\  ui\         gallery thumbnails, clean pictures, window images (safe to delete)
+    worker.log  window_errors.log    details for troubleshooting
+
+Documents\MC_Corruptor_Archive\      your kept runs, one folder each
+    2026-11-15_18-11-45_hunt.brook.glacier\
+        world\  screenshots\  corruption.patch  console.log  info.json
+    failures.log                     one line for every failed attempt</code></pre>
+<p><strong>To play a run in your normal game without the app</strong>, use <strong>Send world...</strong> (Part 6), or copy the run's <code>world</code> folder into your game's <code>saves</code> folder yourself.</p></div>
+<div class="card" id="part-12-good-to-know"><a class="top" href="#top">back to top</a><h2>Part 12: Good to know</h2>
+<ul>
+<li><strong>Games crash on purpose.</strong> Corrupted game files are unpredictable: crashes, hangs and strange worlds are the expected outcome.</li>
+<li><strong>The app plays offline.</strong> It starts its private game in single player with no login.</li>
+<li><strong>The screen stays on during a run.</strong> The app watches the game through its picture, so while a run is going it asks Windows to keep the display on and not start the screen saver (as video players do). If the screen saver or lock screen comes on anyway, the run waits until it's gone instead of failing attempts.</li>
+<li><strong>Not affiliated.</strong> RTC is made by Redscientist Labs and contributors. Minecraft belongs to Mojang and Microsoft.</li>
+<li><strong>The old window</strong> is still there if you need it: open a command prompt in this folder and run <code>py corruption_studio.py --classic</code>.</li>
+<li><strong>What has been tested, honestly:</strong> 153 automated tests run the app's real code against a fake RTC and a fake game in a sandbox folder. On this PC, the real game was run through the app: launching, the corrupted-jar checks, Stop, background pictures, the hidden hotbar, the F3 proof picture, Play corrupted and Play clean all worked on 1.20, and a full run plus both Plays worked on 1.8. <strong>Not yet tried with the real RTC:</strong> pressing RTC's Blast button without the mouse (the mouse click is the fallback). Clean reference pictures, Shrink old runs and the readable-names download were tested only in the sandbox.</li>
+</ul></div>
+<div class="card" id="what-s-new-in-2-0"><a class="top" href="#top">back to top</a><h2>What's new in 2.0</h2>
+<p>Version 2 is a rebuild of the first Corruption Studio:</p>
+<ul>
+<li><strong>A new window that doesn't freeze.</strong> Everything slow runs in a separate process, so the window stays responsive. Stop works within seconds, and ending the app always ends its game too.</li>
+<li><strong>A gallery of every run.</strong> Thumbnails, search, filters, sessions, stars, names and notes. A viewer with zoom, and side by side with the normal game. What crashed, and which game files were corrupted, in plain words.</li>
+<li><strong>Play your corrupted worlds.</strong> Play corrupted uses the exact corrupted game; Play clean opens the same corrupted world in the normal game. Both keep what you do, and the original can be put back. Send any world to your normal Minecraft or Prism.</li>
+<li><strong>Better runs.</strong> Pictures are taken without stealing focus and checked for black or loading screens. Waits adapt to your PC, the Blast press is checked against RTC's window, and 1.20's Safe Mode dead end ends an attempt at once.</li>
+<li><strong>Much smaller archive.</strong> Runs keep only the changed game files (about 1 MB instead of 42 MB), and Shrink old runs converts older ones safely.</li>
+<li><strong>Older Minecraft versions</strong> (from 1.8), opened from the title screen automatically.</li>
+<li><strong>Safer.</strong> A watchdog, leftover clean-up, a screen that stays on during runs, and a check that the jar really is the corrupted one, at every step.</li>
+</ul></div>
+<div class="card" id="credits"><a class="top" href="#top">back to top</a><h2>Credits</h2>
+<p><strong>Corruption Studio 2.0 was made by Claude Opus 5.5 and Claude Fable 5.2</strong>, AI models by Anthropic, working in Claude Code. RTC is made by Redscientist Labs and contributors. Minecraft belongs to Mojang and Microsoft. Corruption Studio isn't affiliated with any of them.</p></div>
+</div></body></html>

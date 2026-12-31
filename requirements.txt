@@ -1,0 +1,5 @@
+minecraft-launcher-lib
+pyautogui
+pillow
+psutil
+PySide6-Essentials>=6.10
